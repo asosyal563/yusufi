@@ -1,0 +1,5 @@
+rules_version='2';
+service cloud.firestore{match /databases/{d}/documents{match /{c}/{id}{
+ allow read: if c in ['products','site'];
+ allow write: if c in ['products','site'] && request.auth!=null && request.auth.token.email=='yusufbey@caglargida.local';
+}}}
